@@ -1,0 +1,81 @@
+#!/usr/bin/env yaml
+# SmartHealth Configuration
+
+# Chunking settings
+chunk_size_words: 500
+chunk_overlap_words: 80
+
+# Retrieval settings
+top_k: 5
+
+# Red flag detection - conservative list of urgent symptoms
+red_flag_terms:
+  - chest pain
+  - chest tightness
+  - difficulty breathing
+  - shortness of breath
+  - trouble breathing
+  - severe bleeding
+  - bleeding heavily
+  - blood in stool
+  - vomiting blood
+  - coughing blood
+  - stroke symptoms
+  - sudden severe headache
+  - loss of consciousness
+  - suicidal
+  - suicide
+  - self-harm
+  - kill myself
+  - self-injury
+  - severe allergic reaction
+  - anaphylaxis
+  - throat tightness
+  - difficulty swallowing
+  - severe poisoning
+  - overdose
+  - loss of vision
+  - sudden vision loss
+  - severe abdominal pain
+  - acute abdomen
+  - traumatic injury
+  - severe trauma
+  - loss of limb
+  - severe burns
+  - choking
+  - unable to breathe
+  - passing out
+  - fainting
+  - severe confusion
+  - altered consciousness
+  - unresponsive
+
+# LLM Settings
+model: gpt-3.5-turbo
+temperature: 0.7
+max_completion_tokens: 1000
+
+# Embedding model
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+
+# Paths
+data:
+  raw: data/raw/mplus_dataset.xml
+  processed:
+    topics: data/processed/topics.jsonl
+    chunks: data/processed/chunks.jsonl
+  index:
+    faiss: data/index/faiss.index
+    metadata: data/index/chunk_metadata.json
+
+# Safety
+safety:
+  enable_red_flag_check: true
+  enable_answer_verification: true
+  max_regeneration_attempts: 1
+
+# Disclaimer text
+disclaimer: |
+  ⚠️ DISCLAIMER: This chatbot provides health information from MedlinePlus and is NOT a diagnostic tool. 
+  It cannot replace professional medical consultation. Always consult a qualified healthcare provider for diagnosis, 
+  treatment recommendations, or medication changes. For emergencies, call 911 or your local emergency number.
