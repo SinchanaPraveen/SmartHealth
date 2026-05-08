@@ -44,7 +44,6 @@ ENV/
 data/index/
 data/processed/
 data/raw/healthtopics.xml
-mplus_dataset.xml
 
 # Logs
 *.log
