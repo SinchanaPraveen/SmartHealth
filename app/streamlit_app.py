@@ -129,7 +129,9 @@ def build_index():
             from src.parse.parse_medlineplus_xml import parse_health_topics, save_topics_jsonl
             
             base_path = Path(__file__).parent.parent
-            xml_path = base_path / "mplus_dataset.xml"
+            xml_path = base_path / "data" / "mplus_dataset.xml"
+            if not xml_path.exists():
+                xml_path = base_path / "mplus_dataset.xml"
             topics_path = base_path / "data" / "processed" / "topics.jsonl"
             
             if not xml_path.exists():

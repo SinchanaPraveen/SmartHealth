@@ -216,8 +216,11 @@ def save_topics_jsonl(topics: List[Dict[str, Any]], output_path: str | Path) -> 
 def main() -> None:
     """Main execution function."""
     # Get paths from config or use defaults
-    xml_path = Path(__file__).parent.parent.parent / "mplus_dataset.xml"
-    output_path = Path(__file__).parent.parent.parent / "data" / "processed" / "topics.jsonl"
+    base_path = Path(__file__).parent.parent.parent
+    xml_path = base_path / "data" / "mplus_dataset.xml"
+    if not xml_path.exists():
+        xml_path = base_path / "mplus_dataset.xml"
+    output_path = base_path / "data" / "processed" / "topics.jsonl"
     
     # Parse XML
     topics = parse_health_topics(xml_path)
